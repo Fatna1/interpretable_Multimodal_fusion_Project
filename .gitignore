@@ -1,5 +1,6 @@
 # Prevent tracking confidential data folders
 data/
+outputs/
 datasets/
 raw_data/
 *.nii
