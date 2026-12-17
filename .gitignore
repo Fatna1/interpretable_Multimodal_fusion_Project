@@ -11,6 +11,7 @@ raw_data/
 *.h5
 *.mat
 *.xlsx
+*.txt
 
 # Machine Learning Checkpoints & Output Models
 *.pt

@@ -31,12 +31,23 @@ def fold_splitting():
                    env = env,
                    )
     vol1.commit()
+
+@app.function(image = my_image, gpu = "T4")
+def train_l2_logistic():
+    env = {**os.environ, "OUTPUT_DIR": "/outputs"}
+    subprocess.run(["python", "/Research_project/train_l2_logistic.py"], 
+                   cwd = "/Research_project", 
+                   check = True, 
+                   env = env,
+                   )
     
 
 @app.local_entrypoint()
 def main():
     #run_baselines_prep.remote()
-    fold_splitting.remote()
+    #fold_splitting.remote()
+    train_l2_logistic.remote()
+    
         
 
 
